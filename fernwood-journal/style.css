@@ -1,0 +1,16 @@
+/*
+Theme Name: Fernwood Journal
+Theme URI: https://hollowpine.test/fernwood-journal
+Author: Hollow Pine Workshop
+Author URI: https://hollowpine.test
+Description: Fernwood Journal is a warm, reader-first child theme for GeneratePress, made for essays and long-form blogging. A left-aligned masthead with inline navigation, a terracotta-and-forest palette, and a Poppins/Source Sans pairing give it a printed-magazine feel.
+Template: generatepress
+Version: 0.9.3
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+Text Domain: fernwood-journal
+Tags: blog, editorial, two-columns, custom-colors, full-width-template
+*/
+
+/* All presentation is in assets/css/fernwood.css (token layer + layout).
+   This file carries the theme header only. */

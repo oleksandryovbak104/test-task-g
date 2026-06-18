@@ -1,0 +1,43 @@
+/*
+ * Meridian Studio — design tokens.
+ * The full palette + type scale as CSS custom properties. Everything visual in
+ * meridian.css references these, so the brand can be retuned from one place.
+ */
+
+:root {
+	/* Brand palette */
+	--meridian-navy: #1a2744;        /* primary  */
+	--meridian-gold: #c8a24a;        /* accent   */
+	--meridian-paper: #f7f6f2;       /* page background (off-white) */
+	--meridian-slate: #2c3340;       /* body text */
+
+	/* Derived / supporting tones */
+	--meridian-navy-deep: #111c33;
+	--meridian-gold-soft: #e0c688;
+	--meridian-line: #d8d4c8;
+	--meridian-white: #ffffff;
+	--meridian-muted: #6a7180;
+
+	/* Semantic roles */
+	--meridian-bg: var(--meridian-paper);
+	--meridian-surface: var(--meridian-white);
+	--meridian-text: var(--meridian-slate);
+	--meridian-heading: var(--meridian-navy);
+	--meridian-link: var(--meridian-navy);
+	--meridian-link-hover: var(--meridian-gold);
+
+	/* Typography */
+	--meridian-font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+	--meridian-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+	--meridian-size-base: 1.0625rem;   /* 17px */
+	--meridian-size-h1: clamp(2.4rem, 1.6rem + 3vw, 3.6rem);
+	--meridian-size-h2: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+	--meridian-size-h3: 1.45rem;
+	--meridian-line-height: 1.7;
+	--meridian-tracking-eyebrow: 0.18em;
+
+	/* Spacing rhythm */
+	--meridian-gap: 2rem;
+	--meridian-section-pad: 4rem;
+}

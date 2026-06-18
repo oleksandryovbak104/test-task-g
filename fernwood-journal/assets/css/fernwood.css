@@ -1,0 +1,343 @@
+/* ============================================================
+   Fernwood Journal — token layer + layout
+   The :root block below is the design-token layer: the entire
+   palette and type system as custom properties. Layout rules
+   that follow only ever reference these tokens.
+   ============================================================ */
+
+:root {
+	/* --- Core palette --- */
+	--fwj-terracotta: #b5552d;   /* primary */
+	--fwj-forest: #2f4030;       /* accent  */
+	--fwj-cream: #f4ede4;        /* background */
+	--fwj-espresso: #33241c;     /* text */
+
+	/* --- Tints & supporting --- */
+	--fwj-terracotta-dark: #8f4222;
+	--fwj-forest-soft: #4a6149;
+	--fwj-sand: #e7dccb;
+	--fwj-ink-muted: #6f5e52;
+	--fwj-card: #fbf7f1;
+
+	/* --- Semantic mapping --- */
+	--fwj-page-bg: var(--fwj-cream);
+	--fwj-body: var(--fwj-espresso);
+	--fwj-head: var(--fwj-forest);
+	--fwj-link: var(--fwj-terracotta);
+	--fwj-link-hover: var(--fwj-terracotta-dark);
+
+	/* --- Type --- */
+	--fwj-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+	--fwj-reading: "Source Sans 3", Georgia, serif;
+
+	--fwj-fs-body: 1.125rem;        /* 18px, comfortable reading */
+	--fwj-fs-h1: clamp(2.3rem, 1.5rem + 3vw, 3.4rem);
+	--fwj-fs-h2: clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem);
+	--fwj-fs-h3: 1.4rem;
+	--fwj-leading: 1.75;
+
+	/* --- Rhythm --- */
+	--fwj-pad-block: 3.5rem;
+	--fwj-radius: 10px;
+}
+
+/* --- Base ---------------------------------------------------- */
+
+body {
+	background: var(--fwj-page-bg);
+	color: var(--fwj-body);
+	font-family: var(--fwj-reading);
+	font-size: var(--fwj-fs-body);
+	line-height: var(--fwj-leading);
+}
+
+h1, h2, h3, h4, h5, h6,
+.entry-title,
+.site-title {
+	font-family: var(--fwj-display);
+	color: var(--fwj-head);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+h1, .entry-title { font-size: var(--fwj-fs-h1); }
+h2 { font-size: var(--fwj-fs-h2); }
+h3 { font-size: var(--fwj-fs-h3); }
+
+a {
+	color: var(--fwj-link);
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+
+a:hover,
+a:focus {
+	color: var(--fwj-link-hover);
+}
+
+/* --- Header: logo left, inline menu right (single row) ------- */
+
+.fwj-inline-masthead .site-header .inside-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 1rem;
+	padding: 1.25rem 1.5rem;
+}
+
+.fwj-inline-masthead .site-branding {
+	margin: 0;
+}
+
+.fwj-inline-masthead .site-title {
+	font-size: 1.7rem;
+}
+
+.fwj-inline-masthead .main-navigation {
+	background: transparent;
+	flex: 0 1 auto;
+}
+
+.fwj-inline-masthead .main-navigation .main-nav > ul {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.fwj-inline-masthead .main-navigation a {
+	font-family: var(--fwj-display);
+	font-weight: 500;
+	font-size: 0.95rem;
+	color: var(--fwj-forest);
+	text-decoration: none;
+}
+
+.fwj-inline-masthead .main-navigation a:hover,
+.fwj-inline-masthead .main-navigation .current-menu-item > a {
+	color: var(--fwj-terracotta);
+}
+
+/* Small badge dropped into the menu bar via generate_menu_bar_items. */
+.fwj-menu-badge {
+	display: inline-block;
+	margin-left: 0.75rem;
+	padding: 0.15rem 0.6rem;
+	font-family: var(--fwj-display);
+	font-size: 0.7rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--fwj-cream);
+	background: var(--fwj-terracotta);
+	border-radius: 999px;
+}
+
+/* --- Footer: two asymmetric columns + social row ------------- */
+
+.fwj-footer {
+	background: var(--fwj-forest);
+	color: var(--fwj-cream);
+	padding: var(--fwj-pad-block) 1.5rem 2rem;
+}
+
+.fwj-footer__grid {
+	max-width: 1080px;
+	margin: 0 auto;
+	display: grid;
+	/* Asymmetric: wide lead column, narrow links column. */
+	grid-template-columns: 2.2fr 1fr;
+	gap: 3rem;
+	align-items: start;
+}
+
+.fwj-footer__title {
+	color: var(--fwj-cream);
+	margin: 0 0 0.75rem;
+}
+
+.fwj-footer__blurb {
+	max-width: 42ch;
+	color: var(--fwj-sand);
+}
+
+.fwj-newsletter {
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
+	max-width: 26rem;
+}
+
+.fwj-newsletter input {
+	flex: 1;
+	padding: 0.6rem 0.8rem;
+	border: 1px solid var(--fwj-forest-soft);
+	border-radius: var(--fwj-radius);
+	background: var(--fwj-card);
+	color: var(--fwj-espresso);
+}
+
+.fwj-newsletter button {
+	font-family: var(--fwj-display);
+	font-weight: 600;
+	padding: 0.6rem 1.1rem;
+	border: 0;
+	border-radius: var(--fwj-radius);
+	background: var(--fwj-terracotta);
+	color: var(--fwj-cream);
+	cursor: pointer;
+}
+
+.fwj-newsletter button:hover {
+	background: var(--fwj-terracotta-dark);
+}
+
+.fwj-footer__subtitle {
+	font-size: 1rem;
+	color: var(--fwj-sand);
+	margin: 0 0 0.75rem;
+}
+
+.fwj-footer__links ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.fwj-footer__links li {
+	margin-bottom: 0.55rem;
+}
+
+.fwj-footer__links a {
+	color: var(--fwj-cream);
+	text-decoration: none;
+}
+
+.fwj-footer__links a:hover {
+	color: var(--fwj-terracotta);
+}
+
+/* Social row, separated from the columns by a hairline. */
+.fwj-social {
+	max-width: 1080px;
+	margin: 2.25rem auto 0;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--fwj-forest-soft);
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+}
+
+.fwj-social a {
+	color: var(--fwj-sand);
+	font-family: var(--fwj-display);
+	font-size: 0.85rem;
+	text-decoration: none;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.fwj-social a:hover {
+	color: var(--fwj-cream);
+}
+
+.site-info {
+	background: var(--fwj-espresso);
+	text-align: center;
+}
+
+.fwj-copyright {
+	color: var(--fwj-sand);
+	font-family: var(--fwj-display);
+	font-size: 0.82rem;
+}
+
+/* --- Article meta (ACF "Article Meta", single posts) --------- */
+
+.fwj-reading-time {
+	font-family: var(--fwj-display);
+	font-size: 0.85rem;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--fwj-terracotta);
+	margin: 0.5rem 0 0;
+}
+
+.fwj-reading-time .fwj-dot {
+	color: var(--fwj-ink-muted);
+	margin: 0 0.15rem;
+}
+
+.fwj-pull-quote {
+	font-family: var(--fwj-display);
+	font-size: 1.4rem;
+	line-height: 1.4;
+	font-style: normal;
+	color: var(--fwj-forest);
+	border-left: 4px solid var(--fwj-terracotta);
+	margin: 0;
+	padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+.fwj-article-meta {
+	margin-top: 2.5rem;
+	padding-top: 1.75rem;
+	border-top: 2px solid var(--fwj-sand);
+	display: grid;
+	gap: 1.75rem;
+}
+
+.fwj-article-meta__title {
+	font-size: 1.15rem;
+	color: var(--fwj-forest);
+	margin: 0 0 0.6rem;
+}
+
+.fwj-author-note__body {
+	color: var(--fwj-ink-muted);
+}
+
+.fwj-related__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.4rem;
+}
+
+.fwj-related__list a {
+	color: var(--fwj-terracotta);
+}
+
+.fwj-article-newsletter {
+	background: var(--fwj-card);
+	border: 1px solid var(--fwj-sand);
+	border-radius: var(--fwj-radius);
+	padding: 1.5rem;
+}
+
+.fwj-article-newsletter p {
+	margin: 0 0 1rem;
+	color: var(--fwj-ink-muted);
+}
+
+/* --- Responsive ---------------------------------------------- */
+
+@media (max-width: 880px) {
+	.fwj-footer__grid {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.fwj-inline-masthead .site-header .inside-header {
+		justify-content: center;
+		text-align: center;
+	}
+	.fwj-inline-masthead .main-navigation .main-nav > ul {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+}

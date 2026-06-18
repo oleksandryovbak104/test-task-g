@@ -1,0 +1,20 @@
+/*
+Theme Name: Meridian Studio
+Theme URI: https://atlasvane.example/meridian-studio
+Author: Atlas & Vane Digital
+Author URI: https://atlasvane.example
+Description: A composed, corporate child theme for GeneratePress aimed at professional-services firms, agencies, and consultancies. Meridian Studio centers the masthead, stacks navigation on its own row, and pairs a Playfair Display / Inter type system with a deep-navy and warm-gold palette.
+Template: generatepress
+Version: 1.2.0
+License: GNU General Public License version 2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: meridian-studio
+Tags: professional, business, corporate, two-columns, custom-colors
+*/
+
+/*
+ * Visual rules for Meridian live in /assets/css/. This file exists for the
+ * WordPress theme header above and is intentionally kept free of layout CSS so
+ * the cascade order stays predictable (tokens -> layout, both enqueued in
+ * functions.php after the GeneratePress parent stylesheet).
+ */
